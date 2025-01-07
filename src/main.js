@@ -65,13 +65,38 @@ class ThreeScene {
     const toneMappingEffect = new ToneMappingEffect({ mode: 6, exposure: 1, middleGrey: 0.6, whitePoint: 4, minLuminance: 0.01, blendFunction: 23, adaptationRate: 1, averageLuminance: 1 })
     const smaaEffect = new SMAAEffect({ preset: 2, edgeDetectionMode: 2, edgeDetectionThreshold: 0.05, predicationMode: 1, predicationScale: 2, predicationStrength: 0.4, predicationThreshold: 0.01, blendFunction: 23 })
 
-    this.composer.addPass(new EffectPass(this.camera, bloomEffect, hueSaturationEffect, brightnessContrastEffect, vignetteEffect, toneMappingEffect, smaaEffect))
+    this.composer.addPass(new EffectPass(this.camera,
+      bloomEffect,
+      hueSaturationEffect,
+      brightnessContrastEffect,
+      vignetteEffect,
+      // toneMappingEffect,
+      smaaEffect
+    ))
   }
 
   initLoaders() {
-    this.textureLoader = new THREE.TextureLoader()
-    this.loader = new GLTFLoader()
-    this.draco = new DRACOLoader()
+    const manager = new THREE.LoadingManager()
+
+    const progressElement = document.getElementById('progress')
+    const progressCircle = document.getElementById('progressCircle')
+
+    manager.onProgress = function (url, itemsLoaded, itemsTotal) {
+      const progress = Math.round((itemsLoaded / itemsTotal) * 100)
+      progressElement.textContent = progress + '%'
+      progressCircle.style.strokeDashoffset = 251.2 * (1 - progress / 100)
+    }
+
+    manager.onLoad = () => {
+      setTimeout(() => {
+        document.getElementById('loader').style.opacity = 0
+        this.canvasContainer.classList.remove('hidden')
+      }, 100)
+    }
+
+    this.textureLoader = new THREE.TextureLoader(manager)
+    this.loader = new GLTFLoader(manager)
+    this.draco = new DRACOLoader(manager)
     this.draco.setDecoderConfig({ type: 'js' })
     this.draco.setDecoderPath('https://www.gstatic.com/draco/v1/decoders/')
     this.loader.setDRACOLoader(this.draco)
@@ -242,8 +267,8 @@ class ThreeScene {
             )
             whaleTargetRotation.set(
               THREE.MathUtils.lerp(0, THREE.MathUtils.degToRad(357.078969394953), t),
-              this.whale.rotation.y,
-              this.whale.rotation.z
+              this.whale?.rotation.y,
+              this.whale?.rotation.z
             )
           }
         }
