@@ -1,13 +1,483 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-body {
-    margin: 0;
-    padding: 0;
-    background-color: #000;
+@font-face {
+    font-family: "Juna";
+    src: url('/Juna.otf');
 }
 
-body::-webkit-scrollbar {
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    user-select: none;
+    font-family: "manrope";
+    scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
     display: none;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+}
+
+nav {
+    top: 0;
+    width: 100%;
+    display: flex;
+    z-index: 999;
+    position: fixed;
+    min-height: 75px;
+    align-items: center;
+    padding: 12px 10px 10px 16px;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+nav .logo {
+    height: 44px;
+}
+
+nav .right {
+    gap: 8px;
+    width: 100%;
+    display: flex;
+    min-height: 75px;
+    align-items: center;
+    padding: 10px;
+    flex-direction: row;
+    justify-content: end;
+}
+
+nav a {
+    text-decoration: none;
+    color: #fff;
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 18px;
+    padding: 10px;
+    text-shadow: 0px 1px 8px #0000004d;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.btn {
+    display: flex;
+    min-height: 50px;
+    align-items: center;
+    margin-left: 8px;
+    padding: 10px 18px;
+    border-radius: 100px;
+    flex-direction: row;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background-color: #ffffff;
+}
+
+.btn.outlined {
+    background-color: transparent;
+    border: 1px solid #ffffff;
+    color: #fff;
+}
+
+.music {
+    gap: 8px;
+    width: 50px;
+    border: 1px solid #ffffff33;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    border-radius: 999px;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.music .container {
+    width: 50px;
+    height: 50px;
+    display: block;
+    padding: 8px;
+    border-radius: 999px;
+}
+
+.music .img {
+    width: 100%;
+    height: 100%;
+    background-image: url("/music.png");
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+.music.active .img {
+    background-image: url("/music.gif");
+}
+
+.loading-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    min-height: 100vh;
+    z-index: 1000;
+    transition: opacity 0.3s;
+    background-color: #06040a;
+}
+
+.loading-wrap .gradient {
+    right: 0;
+    bottom: 0;
+    display: block;
+    position: absolute;
+}
+
+.loading-wrap .main {
+    top: 35dvh;
+    width: 100%;
+    display: flex;
+    position: absolute;
+    min-height: 75px;
+    align-items: center;
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+    flex-direction: column;
+    padding-bottom: 10px;
+    justify-content: start;
+    font-weight: 300;
+    color: #ebebeb;
+
+}
+
+.loading-wrap .main .logo {
+    height: 48px;
+    margin-bottom: 20px;
+}
+
+.loading-wrap .main h1 {
+    font-size: 40px;
+    max-width: 440px;
+    text-align: center;
+    font-weight: 300;
+    line-height: 38px;
+    padding: 10px;
+}
+
+.loading-wrap .main p {
+    font-size: 16px;
+    max-width: 480px;
+    text-align: center;
+    line-height: 18px;
+    padding: 10px;
+}
+
+
+.loading-wrap .loading-bar {
+    bottom: 12dvh;
+    display: flex;
+    position: fixed;
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-wrap .loading-bar .loading-bar-text {
+    color: #fff;
+    display: block;
+    position: absolute;
+    font-size: 18px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.loading-wrap .mark {
+    bottom: 0px;
+    height: 90px;
+    position: fixed;
+}
+
+.scroller {
+    height: 500vh;
+}
+
+.canvasContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+section {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    min-height: 75px;
+    align-items: center;
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+    flex-direction: column;
+    padding-bottom: 10px;
+    transition: opacity 0.3s;
+}
+
+section .content {
+    gap: 6px;
+    top: 32dvh;
+    width: 100%;
+    display: flex;
+    position: fixed;
+    max-width: 800px;
+    min-height: 75px;
+    align-items: center;
+    padding: 10px;
+    flex-direction: column;
+}
+
+section .content .prefix {
+    color: #ffffff;
+    width: 100%;
+    font-size: 14px;
+    max-width: 300px;
+    text-align: center;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 1px;
+    padding: 10px;
+
+}
+
+section .content .title {
+    color: #ffffff;
+    position: relative;
+    width: 100%;
+    font-size: 82px;
+    line-height: 82px;
+    text-align: center;
+    font-family: "Juna";
+    padding: 10px;
+    letter-spacing: 0px;
+}
+
+section .content .subtitle {
+    color: #ffffff;
+    width: 100%;
+    display: block;
+    font-size: 24px;
+    text-align: center;
+    font-weight: 400;
+    line-height: 24px;
+    padding: 10px;
+    letter-spacing: 0px;
+}
+
+section .content .actions {
+    display: flex;
+    margin-top: 12px;
+    align-items: center;
+    flex-direction: row;
+    justify-content: center;
+}
+
+section .content .actions .btn.filled {
+    padding-left: 22px;
+    padding-right: 22px;
+    margin-left: 0;
+}
+
+section .content .actions .btn.outlined {
+    padding-left: 22px;
+    padding-right: 18px;
+}
+
+section .content .backdrop {
+    width: 100%;
+    bottom: -100px;
+    height: 500px;
+    opacity: 0.5;
+    z-index: -1;
+    position: absolute;
+}
+
+.bottom {
+    bottom: 0;
+    position: fixed;
+    display: flex;
+    justify-content: space-between;
+    padding: 32px;
+    width: 100%;
+    align-items: end;
+}
+
+.bottom .info {
+    min-height: 75px;
+    padding: 10px;
+    max-width: 300px;
+
+}
+
+.bottom .info .pretext {
+    color: #ffffff;
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    max-width: 300px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.bottom .info .text {
+    color: #ffffff;
+    width: 100%;
+    padding: 10px;
+    font-size: 24px;
+    max-width: 600px;
+    text-align: start;
+    font-weight: 400;
+    letter-spacing: 0px;
+}
+
+.bottom .demo {
+    border: 1px solid #ffffff33;
+    display: flex;
+    align-items: start;
+    padding-top: 4px;
+    padding-left: 4px;
+    border-radius: 20px;
+    padding-right: 4px;
+    flex-direction: column;
+    padding-bottom: 4px;
+    transition: all .4s ease-in-out;
+    position: relative;
+}
+
+.bottom .demo * {
+    border-radius: 16px;
+}
+
+.bottom .demo img {
+    width: 440px;
+    opacity: 1;
+    max-width: 27dvw;
+    object-fit: fill;
+}
+
+
+.bottom .demo video {
+    width: 320px;
+    display: block;
+    max-width: 25dvw;
+    border-radius: 16px;
+}
+
+.scroll-info {
+    gap: 0px;
+    left: 32px;
+    bottom: 32px;
+    display: flex;
+    position: fixed;
+    max-width: 300px;
+    min-height: 75px;
+    align-items: start;
+    flex-direction: column;
+    padding: 10px;
+}
+
+.scroll-image {
+    top: 40px;
+    left: -40px;
+    width: 100px;
+    height: 100px;
+    position: absolute;
+}
+
+.scroll-text {
+    color: #ffffff;
+    width: 100%;
+    display: block;
+    font-size: 24px;
+    max-width: 300px;
+    font-weight: 400;
+    letter-spacing: 0px;
+    padding: 10px;
+}
+
+.scroll-note {
+    color: #ffffff;
+    width: 100%;
+    display: block;
+    font-size: 14px;
+    max-width: 300px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 1px;
+    padding: 10px;
+}
+
+section.first .content .title {
+    font-size: 120px;
+    line-height: 100px;
+}
+
+section.second .content {
+    top: 33dvh;
+    max-width: 1000px;
+}
+
+section.third .content .prefix {
+    line-height: 0px;
+}
+
+section.second .content .title {
+    top: -8px;
+    position: relative;
+}
+
+section.second .info {
+    max-width: 400px;
+}
+
+section.second .demo {
+    left: 0dvw;
+}
+
+section.hidden.second .demo {
+    left: 30dvw;
+}
+
+section.third .content {
+    max-width: 1000px;
+}
+
+section.third .content .title {
+    font-size: 72px;
+    line-height: 72px;
+}
+
+section.third .demo {
+    margin-bottom: 3px;
+    right: 0dvw;
+}
+
+section.hidden.third .demo {
+    right: 30dvw;
 }

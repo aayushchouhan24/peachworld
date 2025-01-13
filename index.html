@@ -2,36 +2,136 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>peachworld</title>
-    <link rel="stylesheet" href="/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>peachworld</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 
 <body>
-    <main class="w-full h-full">
-        <div class="fixed top-0 left-0 w-full h-full canvasContainer hidden"></div>
-        <div class="h-[900vh] w-full scroller">
+  <main>
+    <nav>
+      <img class="logo" src="/logo.svg" alt="Logo">
+      <div class="right">
+        <a href="/">Features</a>
+        <a href="/">Templates</a>
+        <div class="btn outlined"> Contact </div>
+        <div class="btn">Get Started</div>
+        <div class="music">
+          <div class="container">
+            <div class="img"></div>
+          </div>
         </div>
-        <div id="loader"
-            class="fixed transition-opacity top-0 left-0 w-full h-full flex flex-col items-center justify-center bg-black text-white">
-            <img src="https://files.staging.peachworlds.com/website/1a2db0f5-e313-413c-8f11-77b56c9f1646/logo-pw1.png"
-                alt="Logo" class="mb-8 w-[300px]">
-            <h1 class="text-4xl mb-2 text-center">Welcome to the Future <br> of 3D Web</h1>
-            <p class="mb-4 font-light">Loading experience...</p>
-            <div class="text-lg absolute bottom-16">
-                <div id="progress" class="text-lg">0%</div>
-                <div class="w-[100px] h-[100px] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-                    <svg class="w-full h-full absolute top-0 left-0 -rotate-90">
-                        <circle cx="50" cy="50" r="40" stroke="white" fill="none" stroke-width="4"
-                            stroke-dasharray="251.2" stroke-dashoffset="125.6" id="progressCircle" />
-                    </svg>
-                </div>
-            </div>
-        </div>
+      </div>
+    </nav>
+    <div class="canvasContainer"></div>
 
-    </main>
-    <script type="module" src="/src/main.js"></script>
+    <div class="scroller"></div>
+
+    <section class="first">
+      <div class="content">
+        <div class="title">Extraordinary<br>Made Possible</div>
+        <div class="subtitle">No-Code Builder for 3D Websites</div>
+        <div class="actions">
+          <div class="btn filled">GET STARTED FOR FREE </div>
+          <div class="btn outlined"> SEE FEATURES </div>
+        </div>
+        <img src="https://files.staging.peachworlds.com/website/36e942da-864f-4b1a-b87e-6603f9fdf70e/blur2.png" class="backdrop">
+      </div>
+
+      <div class="scroll-info">
+        <img src="https://files.staging.peachworlds.com/website/a287ea5e-b7e3-429e-9198-c5456d62dd67/lsJfH2wUzf.gif" class="scroll-image">
+        <div class="scroll-text">Explore the wonderful future of web design.</div>
+        <div class="scroll-note">SCROLL TO START</div>
+      </div>
+
+    </section>
+
+    <section class="second hidden">
+      <div class="content">
+        <div class="prefix">100X FASTER</div>
+        <div class="title">Design Standout <br>3D Websites Without Code</div>
+        <div class="actions">
+          <div class="btn filled">EXPLORE FEATURES</div>
+        </div>
+        <img src="https://files.staging.peachworlds.com/website/36e942da-864f-4b1a-b87e-6603f9fdf70e/blur2.png" class="backdrop">
+      </div>
+
+      <div class="bottom">
+        <div class="info">
+          <div class="pretext">The Ultimate Toolset</div>
+          <div class="text">Say goodbye to months of coding – the most cost and time efficient solution</div>
+        </div>
+        <div class="demo">
+          <img src="https://files.staging.peachworlds.com/website/ce57dc4b-676a-481e-8cda-011174431500/bg4.jpg">
+        </div>
+      </div>
+    </section>
+
+    <section class="third hidden">
+      <div class="content">
+        <div class="prefix">EASY TO USE TEMPLATES</div>
+        <div class="title">Powerful Templates: Effortlessly Create Your World</div>
+        <div class="actions">
+          <div class="btn filled">BROWSE MARKETPLACE</div>
+        </div>
+        <img src="https://files.staging.peachworlds.com/website/36e942da-864f-4b1a-b87e-6603f9fdf70e/blur2.png" class="backdrop">
+      </div>
+
+      <div class="bottom">
+        <div class="demo">
+          <video playsinline="" sourcetype="Upload" src="https://files.staging.peachworlds.com/website/3d5fd053-d9ba-4f4f-a512-15e3239947ed/sodium-purple2.mp4" loop="" autoplay="" muted=""></video>
+        </div>
+        <div class="info">
+          <div class="pretext">DESIGN IN MINUTES</div>
+          <div class="text">Customise 3D scenes, add models and change UI in clicks</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fourth hidden">
+      <div class="content">
+        <div class="prefix">START BUILDING TODAY</div>
+        <div class="title">Get Early Access</div>
+        <div class="actions">
+          <div class="btn filled">GET STARTED FOR FREE</div>
+        </div>
+        <img src="https://files.staging.peachworlds.com/website/36e942da-864f-4b1a-b87e-6603f9fdf70e/blur2.png" class="backdrop">
+      </div>
+
+      <div class="bottom">
+        <div class="demo"></div>
+        <div class="info">
+          <div class="pretext">GET SELECTED</div>
+          <div class="text">Join the community of next generation designers.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="loading-wrap">
+      <img class="gradient" src="https://files.staging.peachworlds.com/static/loading_page_gradient.png">
+      <div class="main">
+        <img class="logo" src="https://files.staging.peachworlds.com/website/1a2db0f5-e313-413c-8f11-77b56c9f1646/logo-pw1.png">
+        <h1>Welcome to the Future of 3D Web</h1>
+        <p>Loading experience...</p>
+        <div size="40" progresscolor="#fff" progresswidth="1" backgroundcolor="#ffffff26" backgroundwidth="1" class="loading-bar">
+          <svg width="82" xmlns="http://www.w3.org/2000/svg" height="82" version="1.1" viewport="0 0 82 82">
+            <circle r="40" cx="41" cy="41" fill="transparent" stroke="#ffffff26" stroke-width="1" stroke-dasharray="251.32741228718345" stroke-dashoffset="0"></circle>
+            <circle class="progressCircle" r="40" cx="41" cy="41" fill="transparent" stroke="#fff" stroke-width="1" stroke-dasharray="251.32741228718345" stroke-dashoffset="251.32741228718345"></circle>
+          </svg>
+          <div class="loading-bar-text">0%</div>
+        </div>
+        <img class="mark" src="https://files.staging.peachworlds.com/website/ddb45e0e-4e61-46ca-bf80-a0f22a34d665/picked2-mlyksksu-2.svg">
+      </div>
+    </div>
+
+    <audio autoplay hidden id="music" src="/music.mp3"></audio>
+
+  </main>
+  <script type="module" src="/src/main.js"></script>
 </body>
 
 </html>

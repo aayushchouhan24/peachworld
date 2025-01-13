@@ -7,6 +7,7 @@ import { Water } from 'three/examples/jsm/objects/Water2'
 import gsap from 'gsap'
 import { EXRLoader } from 'three/examples/jsm/loaders/EXRLoader.js'
 import ScrollTrigger from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -32,7 +33,6 @@ class ThreeScene {
 
     new EXRLoader().load('/hd.exr', (texture) => {
       texture.mapping = THREE.EquirectangularReflectionMapping
-      texture.colorSpace = THREE.SRGBColorSpace
       this.scene.environment = texture
       this.scene.environmentIntensity = 0.15
     })
@@ -48,7 +48,7 @@ class ThreeScene {
     this.renderer.setSize(window.innerWidth, window.innerHeight)
     this.renderer.setPixelRatio(window.devicePixelRatio)
     this.renderer.shadowMap.enabled = true
-    this.renderer.outputEncoding = THREE.sRGBEncoding
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace
     this.renderer.toneMapping = THREE.LinearToneMapping
     this.canvasContainer.appendChild(this.renderer.domElement)
   }
@@ -77,9 +77,19 @@ class ThreeScene {
 
   initLoaders() {
     const manager = new THREE.LoadingManager()
+    const lenis = new Lenis({ autoRaf: true })
 
-    const progressElement = document.getElementById('progress')
-    const progressCircle = document.getElementById('progressCircle')
+
+    const progressElement = document.querySelector('.loading-bar-text')
+    const progressCircle = document.querySelector('.progressCircle')
+    const loadingWrap = document.querySelector('.loading-wrap')
+    const music = document.querySelector('.music')
+    const musicAudio = document.querySelector('#music')
+
+    music.addEventListener('click', () => {
+      music.classList.toggle('active')
+      musicAudio.paused ? musicAudio.play() : musicAudio.pause()
+    })
 
     manager.onProgress = function (url, itemsLoaded, itemsTotal) {
       const progress = Math.round((itemsLoaded / itemsTotal) * 100)
@@ -89,8 +99,9 @@ class ThreeScene {
 
     manager.onLoad = () => {
       setTimeout(() => {
-        document.getElementById('loader').style.opacity = 0
-        this.canvasContainer.classList.remove('hidden')
+        loadingWrap.style.opacity = 0
+        setTimeout(() => loadingWrap.remove(), 300)
+        this.canvasContainer.style.display = 'block'
       }, 100)
     }
 
@@ -239,6 +250,11 @@ class ThreeScene {
     const whaleTargetRotation = new THREE.Euler(0, 71.2241788529433, 0)
     const dampingFactor = 0.01
 
+    const firstSection = document.querySelector('.first')
+    const secondSection = document.querySelector('.second')
+    const thirdSection = document.querySelector('.third')
+    const fourthSection = document.querySelector('.fourth')
+
     gsap.to(targetPosition, {
       scrollTrigger: {
         trigger: scroller,
@@ -247,15 +263,15 @@ class ThreeScene {
         scrub: true,
         onUpdate: (self) => {
           const progress = self.progress * 100
-          if (progress <= 10.5) {
-            const t = progress / 10.5
-            targetPosition.set(0, THREE.MathUtils.lerp(1.5, 2.40019517159529, t), THREE.MathUtils.lerp(58.2, 48.2775338059195, t))
+          if (progress <= 5.5) {
+            const t = progress / 5.5
+            targetPosition.set(0, THREE.MathUtils.lerp(1.5, 2.40019517159529, t), THREE.MathUtils.lerp(58, 48, t))
           } else if (progress <= 36) {
-            const t = (progress - 10.5) / (36 - 10.5)
-            targetPosition.set(0, 2.40019517159529, THREE.MathUtils.lerp(48.2775338059195, 40.2447312253333, t))
+            const t = (progress - 5.5) / (36 - 5.5)
+            targetPosition.set(0, 2.40019517159529, THREE.MathUtils.lerp(48, 40, t))
           } else {
             const t = (progress - 36) / (100 - 36)
-            targetPosition.set(0, 2.40019517159529, THREE.MathUtils.lerp(40.2447312253333, 20.2773969738644, t))
+            targetPosition.set(0, 2.40019517159529, THREE.MathUtils.lerp(40, 5, t))
           }
 
           if (progress >= 32.6 && progress <= 81.5) {
@@ -271,6 +287,30 @@ class ThreeScene {
               this.whale?.rotation.z
             )
           }
+
+          if (progress < 2) {
+            firstSection.classList.remove('hidden')
+          } else {
+            firstSection.classList.add('hidden')
+          }
+          if (progress > 12 && progress < 30) {
+            secondSection.classList.remove('hidden')
+          } else {
+            secondSection.classList.add('hidden')
+          }
+          if (progress > 35 && progress < 60) {
+            thirdSection.classList.remove('hidden')
+          } else {
+            thirdSection.classList.add('hidden')
+          }
+          if (progress > 65 && progress < 80) {
+            fourthSection.classList.remove('hidden')
+          } else {
+            fourthSection.classList.add('hidden')
+          }
+
+
+
         }
       }
     })
